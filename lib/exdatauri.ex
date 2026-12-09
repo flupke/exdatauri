@@ -111,7 +111,7 @@ defmodule ExDataURI do
   def parse_metadata(metadata) do
     {metadata, payload_encoding} =
       if String.ends_with?(metadata, ";base64") do
-        {String.slice(metadata, 0..-8), :base64}
+        {binary_part(metadata, 0, byte_size(metadata) - 7), :base64}
       else
         {metadata, :urlenc}
       end
